@@ -1,0 +1,137 @@
+/* application.css */
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.exploded {
+  background:#ff0000;
+}
+
+.container {
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.text-group {
+  margin-top: 20px;
+  line-height: 1.5;
+  font-size: 22px;
+}
+
+#countdown {
+  margin-top: 50px;
+  font-size: 30px;
+}
+
+.bomb-button {
+  width: 400px;
+  height: 430px;
+  background: black;
+  border: 4px solid #979179;
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bomb-button::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 80px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffcc00,
+    #ffcc00 30px,
+    black 30px,
+    black 60px
+  );
+  border-radius: 4px;
+}
+
+.bomb-button::after {
+  content: "";
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at 30% 30%, #ef2121, #830202 70%);
+  border: 10px solid #979179;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #ff0000ca;
+  transition: all 0.15s ease-in-out;
+
+}
+
+.bomb-button:hover {
+  animation: blink 0.6s infinite alternate;
+}
+
+@keyframes blink {
+  from { box-shadow: 0 0 15px #e70000; }
+  to   { box-shadow: 0 0 40px #ff0000; }
+}
+
+.bomb-button:active {
+  box-shadow: 0 0 10px #e70000;
+}
+
+/* クリック時の押し込み */
+.bomb-button:active::after {
+  transform: translateX(-50%) translateY(8px) scale(0.95);
+  box-shadow: 0 0 30px #1e1111 inset;
+}
+
+.bomb-button:hover::after {
+  background: radial-gradient(circle at 30% 30%, #da3131, #c40707 70%);
+  box-shadow: 0 0 25px #ea3535, 0 0 50px #b30202;
+}
+
+.quiz-option {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ff0000;
+  font-size: 30px;
+  font-weight: bold;
+  padding: 4px 10px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+.flash-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ff0000;
+  color: white;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 18px;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.flash-message.show {
+  display: block;
+  opacity: 1;
+}

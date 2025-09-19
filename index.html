@@ -1,0 +1,32 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>地球破壊バクダン</title>
+    <link rel="stylesheet" href="application.css">
+    <script src="application.js" defer></script>
+  </head>
+  <body>
+    <audio id="sound" src="sound.mp3" preload="auto"></audio>
+    <div class="container">
+      <button id="btn" class="bomb-button">地球破壊バクダン</button>
+      <div class="text-group">
+        <div id="explain">
+          <p>【使用方法】<br>ムシャクシャしたときに押す</p>
+          <p>【停止方法】<br>クイズを解く(制限時間：10秒)</p>
+        </div>
+        <div id="countdown"></div>
+
+        <!-- フラッシュメッセージ -->
+        <div id="flash-message" class="flash-message" style="display: none;"></div>
+
+        <!-- クイズ -->
+        <div id="quiz-container" style="display: none;">
+          <p id="question"></p>
+          <div id="options"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
